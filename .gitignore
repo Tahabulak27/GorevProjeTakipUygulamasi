@@ -1,0 +1,14 @@
+# Derleme çıktıları (hoca şartı: bin/ ve obj/ depoya gönderilmez)
+bin/
+obj/
+
+# Visual Studio / VS Code / Rider ayar klasörleri
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+
+# İşletim sistemi dosyaları
+Thumbs.db
+.DS_Store
