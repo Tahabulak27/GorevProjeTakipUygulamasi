@@ -7,6 +7,7 @@ public class Calisan : IAranabilir
     private  readonly int _id;
     private string _adSoyad = "";
     private string _unvan = "";
+    private readonly List<IsKalemi> _isler = new List<IsKalemi>();
 
     public Calisan(string adSoyad, string unvan)
     {
@@ -43,6 +44,31 @@ public class Calisan : IAranabilir
             _unvan = value.Trim();
         }
     }
+    public IReadOnlyList<IsKalemi> Isler
+    {
+        get { return _isler.AsReadOnly(); }
+    }
+    public int AktifIsSayisi
+    {
+        get
+        {
+            int sayi = 0;
+            foreach (IsKalemi isKalemi in _isler)
+            {
+                if (isKalemi.Durum != IsDurumu.Tamamlandi)
+                    sayi++;
+            }
+            return sayi;
+        }
+    }
+    internal void IsEkle(IsKalemi isKalemi)
+    {
+        _isler.Add(isKalemi);
+    }
+    internal void IsCikar(IsKalemi isKalemi)
+    {
+        _isler.Remove(isKalemi);
+    }
     public bool Eslesir(string metin)
     {
         if(string.IsNullOrWhiteSpace(metin))
@@ -52,6 +78,6 @@ public class Calisan : IAranabilir
     }
     public override string ToString()
     {
-        return  $"[{Id}] {AdSoyad} - {Unvan}";
+        return $"[{Id}] {AdSoyad} - {Unvan} (Aktif iş: {AktifIsSayisi})";
     }
 }
