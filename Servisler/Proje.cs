@@ -132,4 +132,29 @@ public class Proje
         }
         return gecikenler;
     }
+    public void OrnekVerilerYukle()
+    {
+        DateTime bugun = DateTime.Now;
+        Calisan Taha = CalisanEkle("Taha Bulak", "Backend Geliştirici");
+        Calisan Rana = CalisanEkle("Rana Yeter", "Frontend Geliştirici");
+        Calisan Sefa = CalisanEkle("Sefa Özdemir", "Test Uzmanı");
+        Calisan Didem = CalisanEkle("Didem Çogalan", "UI/UX Tasarımcısı");
+        CalisanEkle("Mehmet Erdogan", "Proje Yönetici");
+        Gorev girisEkrani = GorevEkle("Kullanıcı giriş Ekranı","E-posta ve şifre iler giriş.",3,bugun.AddDays(-5));
+        Gorev hesapOzeti = GorevEkle("Hesap özeti sayfasi", "Bakiye ve son işlemler listesi",2);
+        GorevEkle("Profil fotoğrafı yükleme", "Kullanıcı profil resmi seçebilsin", 1, bugun.AddDays(-3));
+        Gorev ikonTasarimi = GorevEkle("Uygulama ikon Tasarimi","Magaza için ikon seti",2,bugun.AddDays(-10));
+        HataKaydi ciftKayit = HataKaydiEkle("Para transferinde çift kayıt", "Transfer iki kez işleniyor", true, bugun.AddDays(-2));
+        HataKaydi sifreMaili = HataKaydiEkle("Şifre sıfırlama e-postası gitmiyor", "Mail sunucusu hatası", false, bugun.AddDays(-6));
+        HataKaydiEkle("Karanlık modda yazılar okunmuyor", "Renk kontrastı düşük", false);
+        ArastirmaEkle("Bulut sağlayıcı seçimi", "Maliyet ve performans karşılaştırması", "Azure - AWS - Google Cloud", bugun.AddDays(-20));
+        Arastirma biyometrik = ArastirmaEkle("Biyometrik giriş", "Parmak izi ve yüz tanıma", "Mobil güvenlik", bugun.AddDays(-2));
+        Ata(girisEkrani.Id, Rana.Id);
+         Ata(hesapOzeti.Id, Rana.Id);
+        Ata(ikonTasarimi.Id, Didem.Id);
+        Ata(ciftKayit.Id, Taha.Id);
+        Ata(biyometrik.Id, Taha.Id);
+        Ata(sifreMaili.Id, Sefa.Id);
+    }
+
 }
