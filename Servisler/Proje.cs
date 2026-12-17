@@ -4,6 +4,7 @@ using GorevTakip.Modeller;
 namespace GorevTakip.Servisler;
 public class Proje
 {
+    private const int MaksimumAktifIs = 5;
     private string _ad = "";
     private readonly List<Calisan> _calisanlar = new List<Calisan>();
     private readonly List<IsKalemi> _isKalemleri = new List<IsKalemi>();
@@ -100,4 +101,35 @@ public class Proje
         }
         return sonuclar;
     } 
+    public void Ata(int isId,int calisanId)
+    {
+        IsKalemi isKalemi = IsKalemiBul(isId);
+        Calisan calisan = CalisanBul(calisanId);
+        if(isKalemi.Durum == IsDurumu.Tamamlandi)
+        throw new GecersizIslemException("Tamamlanmış bir iş yeniden atanamaz.");
+        if(isKalemi.AtananCalisan == calisan)
+        throw new GecersizIslemException($"Bu iş zaten {calisan.AdSoyad} adlı çalışana atanmış.");
+        if(calisan.AktifIsSayisi >= MaksimumAktifIs)
+        throw new GecersizIslemException($"{calisan.AdSoyad} adlı çalışanın zaten {MaksimumAktifIs} tamamlanmamış işi var. Yeni iş atanamaz.");
+        isKalemi.CalisanaAta(calisan);
+    }
+    public void Tamamla(int isId)
+    {
+        IsKalemi isKalemi = IsKalemiBul(isId);
+        if (isKalemi.Durum == IsDurumu.Tamamlandi)
+        throw new GecersizIslemException("Bu iş zaten tamamlanmış.");
+        if (isKalemi.AtananCalisan == null)
+        throw new GecersizIslemException("Atanmamış bir iş tamamlanamaz. Önce bir çalışana atayın.");
+        isKalemi.Tamamla();
+    }
+    public List<IsKalemi> GecikenleriGetir()
+    {
+        List<IsKalemi> gecikenler = new List<IsKalemi>();
+        foreach(IsKalemi isKalemi in _isKalemleri)
+        {
+            if(isKalemi.GeciktiMi())
+            gecikenler.Add(isKalemi);
+        }
+        return gecikenler;
+    }
 }
