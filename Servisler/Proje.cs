@@ -150,7 +150,7 @@ public class Proje
         ArastirmaEkle("Bulut sağlayıcı seçimi", "Maliyet ve performans karşılaştırması", "Azure - AWS - Google Cloud", bugun.AddDays(-20));
         Arastirma biyometrik = ArastirmaEkle("Biyometrik giriş", "Parmak izi ve yüz tanıma", "Mobil güvenlik", bugun.AddDays(-2));
         Ata(girisEkrani.Id, Rana.Id);
-         Ata(hesapOzeti.Id, Rana.Id);
+        Ata(hesapOzeti.Id, Rana.Id);
         Ata(ikonTasarimi.Id, Didem.Id);
         Ata(ciftKayit.Id, Taha.Id);
         Ata(biyometrik.Id, Taha.Id);
