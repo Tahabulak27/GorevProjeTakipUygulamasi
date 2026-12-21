@@ -155,6 +155,7 @@ public class Proje
         Ata(ciftKayit.Id, Taha.Id);
         Ata(biyometrik.Id, Taha.Id);
         Ata(sifreMaili.Id, Sefa.Id);
+        Tamamla(sifreMaili.Id);
     }
 
 }
